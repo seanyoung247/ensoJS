@@ -174,15 +174,15 @@ export const API = {
     },
 
     /**
-     * Defines an Enso component from a html definition and registers it in the browser as a custom element.
+     * Defines an Enso component from a live html definition and registers it in the browser as a custom element.
      * @param {HTMLTemplateElement} definition - A HTML template element defining the component definition.
      * @returns {Promise<typeof EnsoComponent>} The registered component class.
      */
-    async sfc(definition) {
-        if (!definition.hasAttribute('enso-component'))
+    async inline(definition) {
+        if (!definition.hasAttribute('tag'))
             ensoError(104);
 
-        const tagName = definition.getAttribute('enso-component');
+        const tagName = definition.getAttribute('tag');
         const sheets = collectSheets(
             definition.content.querySelectorAll('style'),
             definition.baseURI
@@ -201,13 +201,13 @@ export const API = {
             ...fields
         });
 
-        // Remove the definition and if inline replace it with a live version
-        if (definition.hasAttribute('inline')) {
+        // Remove the definition and if replace is specified insert a live version
+        if (definition.hasAttribute('replace')) {
             const instance = document.createElement(tagName);
 
             // Copy over attributes
             for (const { name, value } of definition.attributes) {
-                if (name !== 'enso-component' && name !== 'inline') {
+                if (name !== 'is' && name !== 'tag' && name !== 'replace') {
                     instance.setAttribute(name, value);
                 }
             }

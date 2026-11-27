@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         ensojs: path.resolve(__dirname, 'src/index.js'),
         errors: path.resolve(__dirname, 'src/errors/index.js'),
+        inline: path.resolve(__dirname, 'src/inline/index.js'),
         helpers: path.resolve(__dirname, 'src/helpers/index.js'),
         'slot.enso': path.resolve(__dirname, 'src/helpers/slot.enso.js'),
       },

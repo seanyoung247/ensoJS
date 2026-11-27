@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    <script type="module" src="../src/core/sfc.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "ensojs": "./dist/ensojs.es.js",
+            "ensojs/inline": "./dist/inline.es.js"
+        }
+    }
+    </script>
+    <script type="module">import "ensojs/inline";</script>
 
     <style>
         body {
@@ -20,7 +28,10 @@
 </head>
 <body>
     
-    <template enso-component="tiny-counter" inline value="5">
+    <template is="enso-component" 
+        tag="tiny-counter" replace 
+        value="5"
+    >
         <script type="enso">
             watched({
                 value: attr(0)
@@ -50,6 +61,7 @@
             }
             input {
                 border: none;
+                appearance: none;
                 -webkit-appearance: none;
                 -moz-appearance: textfield;
                 text-align: center;
@@ -76,7 +88,7 @@
         </template>
     </template>
 
-    <!-- <template enso-component="tiny-counter" inline value="5">
+    <!-- <template is="enso-component" tag="tiny-counter" replace value="5">
         <script type="enso">
             watched({
                 value: attr(0)
