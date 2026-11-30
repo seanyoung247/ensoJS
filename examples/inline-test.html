@@ -3,17 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Enso Inline Examples</title>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "ensojs": "./dist/ensojs.es.js",
-            "ensojs/inline": "./dist/inline.es.js"
-        }
-    }
-    </script>
-    <script type="module">import "ensojs/inline";</script>
+    <script type="module" src="../dist/inline.es.js"></script>
 
     <style>
         body {
@@ -88,7 +80,9 @@
         </template>
     </template>
 
-    <!-- <template is="enso-component" tag="tiny-counter" replace value="5">
+    <tiny-counter></tiny-counter>
+
+    <template is="enso-component" tag="tiny-clicker" replace value="5">
         <script type="enso">
             watched({
                 value: attr(0)
@@ -104,8 +98,6 @@
                 Count: {{ @:value }}
             </button>
         </template>
-    </template> -->
-
-    <tiny-counter></tiny-counter>
+    </template>
 </body>
 </html>
