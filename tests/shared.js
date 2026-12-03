@@ -57,6 +57,7 @@ export const testMode = (() => {
             "tests/e2e/**/*.spec.js"
         ],
         importModule: async () => await import('../src/index.js'),
+        importInline: async () => await import('../src/inline/index.js'),
         importHelpers: async () => await import('../src/helpers/index.js')
     };
 })();
