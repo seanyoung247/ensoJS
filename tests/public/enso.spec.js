@@ -1,12 +1,6 @@
 
 import { it, vi, expect, beforeAll, afterEach, describe } from 'vitest';
-import { testMode, nextFrame } from '../shared.js';
-
-
-const createInline = str => {
-    document.body.innerHTML = str;
-    return document.body.firstElementChild;
-};
+import { testMode, nextFrame, createInline } from '../shared.js';
 
 
 describe('Enso', () => {
@@ -34,8 +28,6 @@ describe('Enso', () => {
 
     describe('Enso.define', () => {
         it('creates a component class without registering it', () => {
-            // const tag = 'enso-define-test';
-
             const ComponentClass = Enso.define({
                 template: '<div></div>'
             });
@@ -43,8 +35,6 @@ describe('Enso', () => {
             expect(typeof ComponentClass).toBe('function');
             expect(Object.getPrototypeOf(ComponentClass.prototype))
                 .toBeInstanceOf(HTMLElement);
-
-            // expect(customElements.get(tag)).toBeUndefined();
         });
     });
 
@@ -160,7 +150,7 @@ describe('Enso', () => {
 
         it('deals with failiures to load external styles', async () => {
 
-            const fetchMock = vi.spyOn(globalThis, 'fetch')
+            vi.spyOn(globalThis, 'fetch')
                 .mockResolvedValue(new Response('',
                     { status: 404 }
                 ));
@@ -272,7 +262,7 @@ describe('Enso', () => {
                     tag="${testTag}"
                 >
                     <script type="enso">
-                        const test =
+                        throw new Error();
                     </script>
                     <template><div></div></template>
                 </template>
