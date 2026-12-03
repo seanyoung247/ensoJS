@@ -24,11 +24,8 @@ export default Enso.define({
         'on-remove': prop(null)     // Run once on an element when it is removed from the slot 
     },
 
-    template: html`
-        <slot #ref="mySlot"
-            :name="{{ @:name }}"
-            @slotchange="this.onSlotChange"
-        ></slot>`,
+    template:
+        html`<slot #ref="mySlot" :name="{{ @:name }}" @slotchange="this.onSlotChange"></slot>`,
 
     script: {
         _slotted: null,

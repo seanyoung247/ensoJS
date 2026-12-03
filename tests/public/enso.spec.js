@@ -171,12 +171,18 @@ describe('Enso', () => {
             const template = createInline(`
                 <template is="enso-component" tag="${testTag}">
                     <script type="enso">
+                        const test = 10;
+
                         settings({
                             useShadow: false
                         });
 
                         watched({
                             value: attr(0)
+                        });
+
+                        expose({
+                            test
                         });
 
                         script({
@@ -187,7 +193,7 @@ describe('Enso', () => {
                     </script>
 
                     <template>
-                        <button @click="this.increment">{{ @:value }}</button>
+                        <button @click="this.increment">{{ @:value + test }}</button>
                     </template>
                 </template>
             `);
@@ -206,7 +212,7 @@ describe('Enso', () => {
             element.increment();
             await nextFrame();
             expect(element.value).toBe(1);
-            expect(button.textContent).toBe('1')
+            expect(button.textContent).toBe('11')
         });
 
         it('replaces definition with live version and copies attributes', async () => {
