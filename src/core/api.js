@@ -35,7 +35,7 @@ async function collectSheets(styles, baseURI) {
                     .then( response => {
                         if (!response.ok) {
                             throw new Error(
-                                `Failed to load stylesheet: ${response.status}`
+                                `Failed to load stylesheet ${response.url}: ${response.status}`
                             );
                         }
                         return response.text();
