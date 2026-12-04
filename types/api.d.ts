@@ -62,6 +62,13 @@ export interface EnsoAPI {
     props: ComponentDefinition
   ): RegisteredEnsoComponentConstructor;
 
+  /** 
+   * Defines an Enso component from a live html definition and registers it in the browser as a custom element.
+   */
+  inline(
+    definition: HTMLTemplateElement
+  ): RegisteredEnsoComponentConstructor;
+
   use(plugin: ParserFunction): void;
 
   enableDiagnostics(): Promise<void>;
