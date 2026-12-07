@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enso Inline Examples</title>
+
+    <script type="module" src="../dist/inline.es.js"></script>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+            gap: 1em;
+        }
+    </style>
+</head>
+<body>
+    
+    <template is="enso-component" 
+        tag="tiny-counter" replace 
+        value="5"
+    >
+        <script type="enso">
+            watched({
+                value: attr(0)
+            });
+
+            script({
+                increment() { this.value++; },
+                decrement() { this.value--; },
+                change(value) {
+                    const v = Number(value);
+
+                    this.value = (!Number.isNaN(v)) ? 
+                        v : this.value;
+                }
+            });
+        </script>
+
+        <style src="./assets/reset.css"></style>
+        <style>
+            :host{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            button {
+                padding: 0.15em 0.5em;
+            }
+            input {
+                border: none;
+                appearance: none;
+                -webkit-appearance: none;
+                -moz-appearance: textfield;
+                text-align: center;
+                min-width: 0;
+                flex: 1;
+                margin: 0;
+            }
+        </style>
+
+        <template>
+            <style>
+                input {
+                    color: {{ @:value > 10 ? 'red' : 'black' }};
+                }
+            </style>
+
+            <button @click="this.decrement">-</button>
+            <input
+                type="number"
+                .value="@:value"
+                @change="e=>this.change(e.target.value)"
+            />
+            <button @click="this.increment">+</button>
+        </template>
+    </template>
+
+    <tiny-counter></tiny-counter>
+
+    <template is="enso-component" tag="tiny-clicker" replace value="5">
+        <script type="enso">
+            watched({
+                value: attr(0)
+            });
+
+            script({
+                increment() { this.value++; }
+            });
+        </script>
+
+        <template>
+            <button @click="this.increment">
+                Count: {{ @:value }}
+            </button>
+        </template>
+    </template>
+</body>
+</html>

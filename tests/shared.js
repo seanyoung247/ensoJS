@@ -46,6 +46,7 @@ export const testMode = (() => {
                 "tests/e2e/**/*.spec.js"
             ],
             importModule: async () => await import('../dist/ensojs.es.js'),
+            importInline: async () => await import('../dist/inline.es.js'),
             importHelpers: async () => await import('../dist/helpers.es.js')
         };
     }
@@ -57,6 +58,12 @@ export const testMode = (() => {
             "tests/e2e/**/*.spec.js"
         ],
         importModule: async () => await import('../src/index.js'),
+        importInline: async () => await import('../src/inline/index.js'),
         importHelpers: async () => await import('../src/helpers/index.js')
     };
 })();
+
+export const createInline = str => {
+    document.body.innerHTML = str;
+    return document.body.firstElementChild;
+};

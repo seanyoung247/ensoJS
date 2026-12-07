@@ -1,6 +1,6 @@
 {
   "name": "ensojs",
-  "version": "1.0.2",
+  "version": "1.1.1",
   "type": "module",
   "description": "A lightweight Web Component framework focused on clarity, reactivity, and minimal boilerplate.",
   "author": "Sean Young <seanyoung247@gmail.com>",
@@ -14,10 +14,18 @@
       "import": "./dist/ensojs.es.js",
       "default": "./dist/ensojs.es.js"
     },
+    "./inline": {
+      "import": "./dist/inline.es.js",
+      "default": "./dist/inline.es.js"
+    },
     "./helpers": {
       "types": "./types/helpers.d.ts",
       "import": "./dist/helpers.es.js",
       "default": "./dist/helpers.es.js"
+    },
+    "./helpers/slot.enso": {
+      "import": "./dist/slot.enso.es.js",
+      "default": "./dist/slot.enso.es.js"
     },
     "./errors": {
       "import": "./dist/errors.es.js",
