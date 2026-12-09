@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script
+      src="https://esm.run/ensojs@1.1/inline"
+      type="module"
+    ></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnsoJS Counter Example</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        tiny-counter {
+            width: 150px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>One HTML file. No build step.</h1>
+    <template is="enso-component"
+        tag="tiny-counter"
+        replace
+        value="5"
+    >
+        <script type="enso">
+            watched({
+                value: attr(0)
+            });
+        </script>
+        <style>
+            :host {
+                display: flex;
+                justify-content: space-between;
+            }
+        </style>
+        <template>
+            <button @click="()=>@:value--">-</button>
+            {{ @:value }}
+            <button @click="()=>@:value++">+</button>
+        </template>
+
+    </template>
+
+</body>
+</html>
